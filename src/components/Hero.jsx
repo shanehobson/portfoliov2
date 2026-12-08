@@ -5,9 +5,9 @@ export const PORTRAIT_SIZES =
   "(max-width: 45rem) 320px, (max-width: 75rem) 56vh, (max-height: 1051px) 73vh, 763px";
 
 // A color field with a cut-out photograph standing in the middle of it: the
-// ghosted first name sits behind the head, the oversized wordmark crosses the
-// chest, and the contact card floats over the right side.
-const Hero = ({ onContact }) => (
+// ghosted first name sits behind the head and the oversized wordmark crosses
+// the chest.
+const Hero = () => (
   <section className="hero" id="hero">
     <div className="hero-inner shell">
       {/*
@@ -21,8 +21,7 @@ const Hero = ({ onContact }) => (
 
       {/*
         On a phone this wrapper is the first screen: the statement at the top
-        and the portrait hung from the bottom, so the cards start below the
-        fold. Everywhere else it is display: contents and the grid sees
+        and the portrait hung from the bottom. Everywhere else it is display: contents and the grid sees
         straight through it.
       */}
       <div className="hero-fold">
@@ -63,45 +62,11 @@ const Hero = ({ onContact }) => (
         </div>
       </div>
 
-      <div className="hero-cards">
-        <a
-          className="hero-card hero-card--contact"
-          href="mailto:shanehobson1@gmail.com"
-          onClick={onContact}
-          // The mailto: is the no-JS fallback, so this stays a link; the
-          // attribute is what says it opens the contact dialog instead.
-          aria-haspopup="dialog"
-        >
-          <span className="hero-card-avatar" aria-hidden="true">
-            <img
-              src="/images/shane-avatar.webp"
-              width="144"
-              height="144"
-              alt=""
-              decoding="async"
-              fetchPriority="low"
-            />
-          </span>
-          <span className="hero-card-copy">
-            <span className="hero-card-eyebrow">Let&rsquo;s talk</span>
-            <span className="hero-card-name">Shane Hobson</span>
-            <span className="hero-card-kind">Software Engineer</span>
-          </span>
-          <span className="hero-card-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </a>
-      </div>
-
       <div className="hero-name">
         <span className="hero-year">&copy;2026</span>
         <span className="hero-wordmark">Shane Hobson</span>
       </div>
 
-      <a className="hero-scroll" href="#about">
-        <span>Scroll</span>
-        <span className="hero-scroll-line" aria-hidden="true" />
-      </a>
     </div>
   </section>
 );

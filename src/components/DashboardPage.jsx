@@ -27,7 +27,7 @@ const DashboardPage = () => {
       </a>
       <NavBar />
       <main id="content">
-        <Hero onContact={openContact} />
+        <Hero />
         <About />
         <Writing />
         <Work />

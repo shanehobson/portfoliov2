@@ -68,14 +68,11 @@ turndown.addRule('decorative', {
   replacement: () => '',
 })
 
-// Layout that carries nothing a reader of this file needs: the scroll cue and
-// the skip link (navigation for a pointer and a keyboard), the hero's contact
-// card and wordmark (the Contact section at the foot gives the same address in
-// full), and the contact form's eyebrow (its heading already says the same).
+// Layout that carries nothing a reader of this file needs: the skip link
+// (navigation for a keyboard), the hero's wordmark (the heading already gives
+// the name), and the contact form's eyebrow (its heading already says the same).
 const CHROME = [
-  'hero-scroll',
   'skip-link',
-  'hero-cards',
   'hero-name',
   'eyebrow',
 ]

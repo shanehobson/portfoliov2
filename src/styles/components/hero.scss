@@ -1,7 +1,6 @@
 // "SHANE HOBSON" measures 7.5em wide in Inter at this weight and tracking, so
 // 11.2vw is the largest it fits the shell at (the gutter eats 10vw) with a
-// little room left for a font that loads at a slightly different width. The
-// card rail is positioned off this too, so it is declared once.
+// little room left for a font that loads at a slightly different width.
 $wordmark-size: clamp(3.2rem, 11.2vw, 17rem);
 $wordmark-leading: 0.85;
 $wordmark-descent: 0.3em;
@@ -31,7 +30,7 @@ $wordmark-descent: 0.3em;
   z-index: 1;
   display: grid;
   // A single column with the statement pinned near the top and the wordmark on
-  // the bottom rail; the portrait and the card float over both.
+  // the bottom rail; the portrait floats over both.
   grid-template-rows: 1fr auto;
   width: 100%;
   padding-top: clamp(12rem, 22vh, 20rem);
@@ -131,111 +130,6 @@ $wordmark-descent: 0.3em;
   text-wrap: balance;
 }
 
-// ------------------------------------------------------------------- cards
-
-.hero-cards {
-  position: absolute;
-  z-index: 3;
-  right: $gutter;
-  top: clamp(12rem, 24vh, 20rem);
-  // Stacked from the bottom of the hero: the inner's own padding, the wordmark
-  // box, the year line above it, then a gap. The wordmark grows with vw and
-  // this rail used to be set in vh, so on a short wide window the contact card
-  // landed on top of the name.
-  bottom: calc(
-    clamp(3rem, 6vh, 6rem) + #{$wordmark-size} * #{$wordmark-leading} +
-      #{$wordmark-descent} + 5rem
-  );
-  display: flex;
-  flex-direction: column;
-  // The one card sits at the foot of the rail, just above the wordmark.
-  justify-content: flex-end;
-  align-items: flex-end;
-  gap: 2rem;
-  pointer-events: none;
-
-  > * {
-    pointer-events: auto;
-  }
-}
-
-.hero-card {
-  display: block;
-  border: 1px solid $rule;
-  background: $surface;
-  transition: transform 0.35s ease, border-color 0.35s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-}
-
-.hero-card--contact {
-  background: $ink;
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  width: 27rem;
-  padding: 1.2rem;
-
-  .hero-card-avatar {
-    flex: none;
-    width: 4.6rem;
-    height: 4.6rem;
-    overflow: hidden;
-    border-radius: 2px;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 18%;
-    }
-  }
-
-  .hero-card-copy {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.35;
-  }
-
-  .hero-card-eyebrow {
-    font-size: 1.1rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: $muted;
-  }
-
-  .hero-card-name {
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-
-  .hero-card-kind {
-    font-size: 1.3rem;
-    color: $muted;
-  }
-
-  .hero-card-arrow {
-    margin-left: auto;
-    display: grid;
-    place-items: center;
-    width: 3.4rem;
-    height: 3.4rem;
-    flex: none;
-    border: 1px solid $rule;
-    border-radius: 50%;
-    font-size: 1.4rem;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-  }
-
-  &:hover .hero-card-arrow {
-    background: $surface-raised;
-    transform: translate(2px, -2px);
-  }
-}
-
 // -------------------------------------------------------------- the wordmark
 
 .hero-name {
@@ -270,57 +164,14 @@ $wordmark-descent: 0.3em;
   text-transform: uppercase;
 }
 
-.hero-scroll {
-  position: absolute;
-  right: $gutter;
-  bottom: clamp(3rem, 6vh, 6rem);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 1.1rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: $field-muted;
-  cursor: pointer;
-  transition: color 0.25s ease;
-
-  &:hover {
-    color: $text;
-  }
-}
-
-.hero-scroll-line {
-  display: block;
-  width: 4rem;
-  height: 1px;
-  background: currentColor;
-}
-
 @media only screen and (max-width: $desktop-breakpoint) {
-  // The rail leaves the right edge and drops into the flow as its own grid row,
-  // directly above the wordmark row, so it needs its own air on both sides.
-  .hero-cards {
-    position: static;
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    margin-top: 4rem;
-    margin-bottom: 6rem;
-  }
-
-  // The cards drop into the left column here, so the portrait gets out of
-  // their way: smaller, and hung off the right edge instead of centered.
+  // The portrait gets out of the statement's way: smaller, and hung off the
+  // right edge instead of centered.
   .hero-portrait {
     left: auto;
     right: -2rem;
     transform: none;
     height: 60vh;
-  }
-
-  .hero-scroll {
-    display: none;
   }
 }
 
@@ -328,7 +179,7 @@ $wordmark-descent: 0.3em;
   // On a phone the section stops being one fixed screen and grows to whatever
   // its content needs. The first screen is .hero-fold: the statement at the
   // top and the portrait hung from the bottom, a little short of the viewport
-  // so the statement and the portrait sit closer together. The cards follow it.
+  // so the statement and the portrait sit closer together.
   .hero {
     min-height: auto;
   }
@@ -361,15 +212,6 @@ $wordmark-descent: 0.3em;
       max-width: 100%;
       height: auto;
     }
-  }
-
-  .hero-cards {
-    margin-top: 0;
-    gap: 1.6rem;
-  }
-
-  .hero-card--contact {
-    width: 100%;
   }
 
   // The wordmark on the bottom rail goes; the ghost carries the full name

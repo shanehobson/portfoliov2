@@ -245,14 +245,13 @@ $grid-cell: 120px;
 // background image. That takes out the blueprint grid and the portrait's
 // gradient mask, both of which are decorative and fine to lose. What is not
 // fine is the set of hairlines drawn as a `background` on a one-pixel element
-// — the nav's active underline, the eyebrow's dash, the hero's rule and its
-// scroll line all vanish with them. Redrawn as borders they are forced to a
+// — the nav's active underline, the eyebrow's dash and the hero's rule all
+// vanish with them. Redrawn as borders they are forced to a
 // system color instead of removed.
 @media (forced-colors: active) {
   .eyebrow::before,
   .nav-link::after,
-  .hero-rule,
-  .hero-scroll-line {
+  .hero-rule {
     height: 0;
     background: none;
     border-top: 1px solid;
