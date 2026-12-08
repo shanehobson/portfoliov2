@@ -33,7 +33,6 @@ const About = () => (
   <section className="section about" id="about" aria-labelledby="about-title">
     <div className="shell about-inner">
       <div className="about-aside">
-        <p className="eyebrow">01 / About</p>
         {/*
           Two stacked lines beside the prose; one line on a phone, where the
           heading sits on top of it instead and the break is hidden.

@@ -1,7 +1,6 @@
 const Contact = ({ onContact }) => (
   <section className="section contact" id="contact" aria-labelledby="contact-title">
     <div className="shell contact-inner">
-      <p className="eyebrow">04 / Contact</p>
       <h2 className="contact-title" id="contact-title">
         Let&rsquo;s build
         <br />

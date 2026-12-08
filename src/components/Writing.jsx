@@ -6,7 +6,6 @@ const Writing = () => (
   <section className="section writing" id="writing" aria-labelledby="writing-title">
     <div className="shell">
       <header className="writing-head">
-        <p className="eyebrow">02 / Writing</p>
         <h2 className="section-title" id="writing-title">
           Writing
         </h2>

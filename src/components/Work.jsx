@@ -6,7 +6,6 @@ const Work = () => (
     <div className="shell">
       <header className="work-head">
         <div>
-          <p className="eyebrow">03 / Selected work</p>
           <h2 className="section-title" id="work-title">
             Work
           </h2>
