@@ -71,15 +71,13 @@ turndown.addRule('decorative', {
 // Layout that carries nothing a reader of this file needs: the scroll cue and
 // the skip link (navigation for a pointer and a keyboard), the hero's contact
 // card and wordmark (the Contact section at the foot gives the same address in
-// full), the section eyebrows and the project numbers (the headings and the
-// order of the file already say both).
+// full), and the section eyebrows (the headings already say the same).
 const CHROME = [
   'hero-scroll',
   'skip-link',
   'hero-cards',
   'hero-name',
   'eyebrow',
-  'project-index',
 ]
 turndown.addRule('chrome', {
   filter: (node) => CHROME.some((c) => node.classList?.contains(c)),

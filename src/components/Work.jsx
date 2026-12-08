@@ -18,7 +18,6 @@ const Work = () => (
           <ProjectRow
             key={project.id}
             project={project}
-            index={index}
             imageRight={index % 2 === 1}
           />
         ))}

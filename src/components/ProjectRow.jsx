@@ -164,7 +164,7 @@ const ProjectMedia = ({ media }) => {
   );
 };
 
-const ProjectRow = ({ project, index, imageRight }) => (
+const ProjectRow = ({ project, imageRight }) => (
   <article
     className={`project${imageRight ? " project--imageRight" : ""}`}
     id={project.id}
@@ -172,9 +172,6 @@ const ProjectRow = ({ project, index, imageRight }) => (
     <ProjectMedia media={project.media} />
 
     <div className="project-body">
-      <p className="project-index">
-        {String(index + 1).padStart(2, "0")}
-      </p>
       <h3 className="project-title">{project.title}</h3>
 
       {project.tags.length > 0 && (
