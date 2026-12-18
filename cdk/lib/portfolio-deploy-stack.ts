@@ -167,11 +167,18 @@ export class PortfolioDeployStack extends Stack {
 
     const apexRedirect = new CloudFrontFunction(this, 'ApexRedirect', {
       runtime: FunctionRuntime.JS_2_0,
-      comment: 'Redirects www.shanehobson.me to the apex',
+      comment: 'Redirects www.shanehobson.me to the apex and /nye to the party site',
       code: FunctionCode.fromInline(`
 function handler(event) {
   var request = event.request;
 ${wwwRedirect}
+  if (request.uri === '/nye' || request.uri === '/nye/') {
+    return {
+      statusCode: 302,
+      statusDescription: 'Found',
+      headers: { location: { value: 'https://nye.shanehobson.me/' } },
+    };
+  }
   return request;
 }
 `),
