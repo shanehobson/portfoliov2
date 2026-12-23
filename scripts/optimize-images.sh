@@ -56,6 +56,7 @@ echo "Other images:"
 encode "$src/shane.png"         shane          "600x>" 82
 encode "$src/blog.png"          blog          "1300x>" 80
 encode "$src/stella-poster.jpg" stella-poster "1300x>" 78
+encode "$src/bkb-co-poster.webp" bkb-co-poster "1300x>" 78
 # Book.png is 509x346 and renders at most a card wide, so there is nothing to
 # downsize — keep the quality high and just change codec.
 encode "$src/Book.png"          Book          "1300x>" 90
@@ -70,30 +71,31 @@ encode "$src/shane-cutout.png"  shane-cutout-480  "480x>" 80
 encode "$src/shane-cutout.png"  shane-cutout-640  "640x>" 80
 encode "$src/shane-cutout.png"  shane-cutout      "931x>" 80
 
-# Video posters: a frame from one second in, sized like the screenshots since
-# videos sit in the same panel. The homak.dev walkthroughs (zaera, bkb-co, max-manicure,
-# nightingale-nails, science-of-dance, odyssey, vault, lumina, hobson-electric)
-# are copied from ../homak/public/videos and replace the old screenshots for
-# those projects. Stella has a hand-picked poster in images-src, handled above.
+# Video posters: file|output name|timestamp in seconds. Each timestamp is picked
+# by eye to show the product at its best, so check it again if a video is
+# re-cut. Sized like the screenshots since videos sit in the same panel.
+# The homak.dev walkthroughs (zaera, bkb-co, max-manicure, nightingale-nails,
+# science-of-dance, odyssey, vault, lumina, hobson-electric) are copied from
+# ../homak/public/videos and replace the old screenshots for those projects.
+# Stella and BKB & Co. have hand-picked posters in images-src, handled above.
 echo "Video posters (1300w, q78):"
 posters=(
-  "zaera.mp4|zaera-poster"
-  "odyssey.mp4|odyssey-poster"
-  "vault.mp4|vault-poster"
-  "workout-tracker-video.mp4|workout-tracker-poster"
-  "app-demo-1.mp4|pitching-theory-poster"
-  "Invoice_Generator.mp4|invoice-generator-poster"
-  "bkb-co.mp4|bkb-co-poster"
-  "max-manicure.mp4|max-manicure-poster"
-  "nightingale-nails.mp4|nightingale-nails-poster"
-  "science-of-dance.mp4|science-of-dance-poster"
-  "hobson-electric.mp4|hobson-electric-poster"
-  "lumina.mp4|lumina-poster"
+  "zaera.mp4|zaera-poster|72.5"
+  "odyssey.mp4|odyssey-poster|43.3"
+  "vault.mp4|vault-poster|75"
+  "workout-tracker-video.mp4|workout-tracker-poster|217.95"
+  "app-demo-1.mp4|pitching-theory-poster|46"
+  "Invoice_Generator.mp4|invoice-generator-poster|201.5"
+  "max-manicure.mp4|max-manicure-poster|22.5"
+  "nightingale-nails.mp4|nightingale-nails-poster|22.6"
+  "science-of-dance.mp4|science-of-dance-poster|1"
+  "hobson-electric.mp4|hobson-electric-poster|5.31"
+  "lumina.mp4|lumina-poster|1"
 )
 for entry in "${posters[@]}"; do
-  file="${entry%%|*}"; name="${entry##*|}"
+  IFS='|' read -r file name at <<< "$entry"
   frame="$tmp/$name-frame.png"
-  ffmpeg -loglevel error -y -ss 1 -i "$video/$file" -frames:v 1 "$frame"
+  ffmpeg -loglevel error -y -ss "$at" -i "$video/$file" -frames:v 1 "$frame"
   encode "$frame" "$name" "1300x>" 78
 done
 
